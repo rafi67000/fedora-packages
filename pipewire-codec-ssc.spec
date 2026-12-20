@@ -3,7 +3,7 @@
 
 Name:           pipewire-codec-ssc
 Version:        0.1.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Samsung Scalable Codec plugin for PipeWire
 
 License:        GPL-3.0-or-later AND BSD-3-Clause AND MIT
@@ -21,7 +21,6 @@ BuildRequires:  bluez-libs-devel
 
 Requires:       pipewire%{?_isa}
 Requires:       pipewire-libs%{?_isa}
-Requires:       pipewire-plugin-bluez%{?_isa}
 Requires:       wireplumber
 
 %description
