@@ -64,6 +64,7 @@ mv lib/%{httplib}-%{httplib_ver} lib/%{httplib}
 %build
 %set_build_flags
 %cmake \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5  \
     -DCMAKE_BUILD_TYPE=Release          \
     -DCMAKE_CXX_FLAGS="-include cstdint \
     -Wno-error=deprecated-declarations  \
