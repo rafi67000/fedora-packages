@@ -7,3 +7,17 @@ This [COPR](https://copr.fedorainfracloud.org/coprs/rafi67000/extra/) holds extr
 sudo dnf copr enable rafi67000/extra 
 sudo dnf install pipewire-codec-ssc
 ```
+
+## Rustdesk
+### Installation
+```
+sudo dnf copr enable rafi67000/extra
+sudo dnf install rustdesk
+```
+
+## GalaxyBudsClient
+### Installation
+```
+sudo dnf copr enable rafi67000/extra
+sudo dnf install galaxybudsclient
+```
