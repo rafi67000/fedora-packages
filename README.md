@@ -8,6 +8,13 @@ sudo dnf copr enable rafi67000/extra
 sudo dnf install pipewire-codec-ssc
 ```
 
+## Soundux
+### Installation
+```
+sudo dnf copr enable rafi67000/extra
+sudo dnf install soundux
+```
+
 ## Rustdesk
 ### Installation
 ```
