@@ -10,7 +10,7 @@
 
 Name:           galaxybudsclient
 Version:        6.0.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Unofficial manager for Samsung Galaxy Buds
 # Upstream application license; bundled NuGet dependency licenses need review.
 License:        GPL-3.0-only
@@ -21,7 +21,7 @@ ExclusiveArch:  aarch64 x86_64
 
 BuildRequires:  dotnet-sdk-11.0
 BuildRequires:  desktop-file-utils
-BuildRequires:  python3
+BuildRequires:  ImageMagick
 
 Requires:       dotnet-runtime-11.0
 Requires:       bluez
@@ -88,10 +88,14 @@ ln -s GalaxyBudsClient %{buildroot}%{_bindir}/%{name}
 desktop-file-install --dir=%{buildroot}%{_datadir}/applications \
     meta/flatpak/%{appid}.desktop
 
-# Install the original PNG into the matching hicolor size directory.
-iconsize=$(python3 -c 'import struct; f=open("GalaxyBudsClient/Resources/icon.png","rb"); f.seek(16); w,h=struct.unpack(">II",f.read(8)); print(f"{w}x{h}")')
-install -Dpm0644 GalaxyBudsClient/Resources/icon.png \
-    "%{buildroot}%{_datadir}/icons/hicolor/$iconsize/apps/%{appid}.png"
+# Install application icons in standard hicolor resolutions.
+for size in 48 64 128; do
+    install -d %{buildroot}%{_datadir}/icons/hicolor/${size}x${size}/apps
+
+    magick GalaxyBudsClient/Resources/icon.png \
+        -resize ${size}x${size} \
+        %{buildroot}%{_datadir}/icons/hicolor/${size}x${size}/apps/%{appid}.png
+done
 
 install -Dpm0644 meta/flatpak/%{appid}.metainfo.xml \
     %{buildroot}%{_datadir}/metainfo/%{appid}.metainfo.xml
@@ -112,5 +116,7 @@ test -f %{buildroot}%{_libdir}/%{name}/GalaxyBudsClient.runtimeconfig.json
 %{_datadir}/metainfo/%{appid}.metainfo.xml
 
 %changelog
-* Sun Dec 27 2026 Galaxy Buds Client RPM Packager <packager@localhost> - 6.0.0-1
+* Sun Dec 27 2026 Rafał Rosner <kontakt@rafi67000.xyz> - 6.0.0-2D
+- Fix application icon installation in the hicolor icon theme
+* Sun Dec 27 2026 Rafał Rosner <kontakt@rafi67000.xyz> - 6.0.0-1D
 - Initial source build for Fedora on aarch64 and x86_64
